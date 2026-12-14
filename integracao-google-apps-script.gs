@@ -27,7 +27,7 @@ function doPost(e) {
     const idade=presenca==='Sim'?age_(d.idade):'';
     const guests=acomp.map(g=>[plain_(g.nome,120),age_(g.idade)]);
     if(guests.some(x=>!x[0]))throw new Error('Acompanhante incompleto');
-    const book=SpreadsheetApp.getActiveSpreadsheet();
+    const book=SpreadsheetApp.openById('1vlPsJsMgu6zlq4MK9DMdVQqBStAVBcjb7DNsbVO9o5I');
     const f=book.getSheetByName(FAMILIAS),p=book.getSheetByName(PESSOAS);
     if(!f||!p)throw new Error('Abas não encontradas');
     const ids=f.getLastRow()>1?f.getRange(2,1,f.getLastRow()-1,1).getValues():[];
@@ -49,7 +49,7 @@ function doGet(e){
   if(!/^[A-Za-z_$][\w$]{0,100}$/.test(cb))return ContentService.createTextOutput('Invalid callback');
   let received=false;
   if(/^[a-zA-Z0-9-]{10,90}$/.test(id)){
-    const f=SpreadsheetApp.getActiveSpreadsheet().getSheetByName(FAMILIAS);
+    const f=SpreadsheetApp.openById('1vlPsJsMgu6zlq4MK9DMdVQqBStAVBcjb7DNsbVO9o5I').getSheetByName(FAMILIAS);
     if(f&&f.getLastRow()>1){
       received=!!f.getRange(2,1,f.getLastRow()-1,1).createTextFinder(id).matchEntireCell(true).findNext();
     }
